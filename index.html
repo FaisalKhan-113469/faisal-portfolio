@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faisal Khan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{background:#0f172a;color:white;overflow-x:hidden;}
+
+#particles-js{position:fixed;width:100%;height:100%;z-index:-1;}
+
+nav{
+  position:fixed;width:100%;display:flex;justify-content:space-between;
+  padding:20px 40px;background:rgba(0,0,0,0.4);
+  backdrop-filter:blur(10px);z-index:1000;
+}
+nav h2{color:#38bdf8;}
+nav a{color:white;margin-left:20px;text-decoration:none;}
+nav a:hover{color:#38bdf8;}
+
+.hero{
+  display:flex;justify-content:center;align-items:center;
+  height:100vh;padding:0 40px;gap:50px;flex-wrap:wrap;
+}
+
+.hero-text{max-width:500px;}
+
+.hero-text h1{font-size:48px;}
+.hero-text span{color:#38bdf8;}
+
+.typing{color:#38bdf8;margin-top:10px;height:25px;}
+
+.btn{
+  display:inline-block;margin-top:20px;padding:12px 25px;
+  border:1px solid #38bdf8;border-radius:30px;
+  color:#38bdf8;text-decoration:none;
+}
+.btn:hover{background:#38bdf8;color:black;box-shadow:0 0 15px #38bdf8;}
+
+.profile{
+  width:250px;height:250px;border-radius:50%;
+  overflow:hidden;border:4px solid #38bdf8;
+  box-shadow:0 0 30px #38bdf8;
+}
+.profile img{width:100%;height:100%;object-fit:cover;}
+
+section{padding:80px 40px;}
+h2{text-align:center;margin-bottom:30px;}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+  padding:20px;border-radius:15px;
+  margin:10px auto;max-width:700px;
+  transition:0.3s;
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 20px rgba(56,189,248,0.5);
+}
+
+footer{text-align:center;padding:20px;background:#020617;}
+
+.whatsapp{
+  position:fixed;bottom:20px;right:20px;
+  background:#25D366;color:white;padding:12px;
+  border-radius:50%;text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<nav>
+  <h2>Faisal</h2>
+  <div>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  
+  <div class="hero-text">
+    <h1>Hi, I'm <span>Faisal Khan</span></h1>
+    <div class="typing" id="typing"></div>
+
+    <a href="#contact" class="btn">Contact Me</a>
+    <a href="resume.pdf" class="btn">Download Resume</a>
+  </div>
+
+  <div class="profile">
+    <img src="profile.jpg" alt="Profile">
+  </div>
+
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+  <div class="card">
+    <p>
+      I’m Faisal 👋 I enjoy building modern websites and exploring new technologies.
+      Currently working on Python & Django and improving my development skills.
+    </p>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <h2>What I Do</h2>
+  <div class="card">💻 Web Development</div>
+  <div class="card">⚙️ Python & Django</div>
+  <div class="card">🚀 Creative Projects</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="card">
+    <p>Email: fk1134699@gmail.com</p>
+    <p>WhatsApp: 8421650702</p>
+  </div>
+</section>
+
+<a href="https://wa.me/918421650702" class="whatsapp">💬</a>
+
+<footer>
+  <p>© 2026 Faisal Khan</p>
+</footer>
+
+<!-- JS -->
+<script>
+const text=["Python Developer","Django Learner","Web Creator"];
+let i=0,j=0,current="",isDeleting=false;
+
+function type(){
+  if(i<text.length){
+    if(!isDeleting && j<=text[i].length){
+      current=text[i].substring(0,j++);
+    }else if(isDeleting && j>=0){
+      current=text[i].substring(0,j--);
+    }
+    document.getElementById("typing").innerHTML=current;
+
+    if(j==text[i].length){isDeleting=true;setTimeout(type,1000);return;}
+    if(j==0){isDeleting=false;i++;if(i==text.length)i=0;}
+  }
+  setTimeout(type,isDeleting?50:100);
+}
+type();
+</script>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+particlesJS("particles-js",{particles:{number:{value:60},size:{value:3},move:{speed:2}}});
+</script>
+
+</body>
+</html>
